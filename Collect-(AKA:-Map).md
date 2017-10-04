@@ -5,7 +5,7 @@ When you have a List of SObjects and want to have a new object yielded for every
 
 Take a list of Cases, and generate new cases for them based on the maximum value of the maintenance_cycle__c variable.
 
-```
+```java
     public class CreateRoutineMaintenanceRequest extends US.CollectInterfaceAbstract  {
 
         public override Object collectfn(List<SObject> lst, SObject value, Integer index){
@@ -28,12 +28,10 @@ Take a list of Cases, and generate new cases for them based on the maximum value
 
 **How does this work?**
 
-```
-1. US cases_us = new US(trigger.new);
-2. cases_us.filter('Status', 'Closed');
-3. // List<Object> new_maintenance_objects = cases_us.collect(new CreateRoutineMaintenanceRequest());
-4. List<Case> new_maintenance_objects = (List<Case>) cases_us.collect(List<Case>.class, new CreateRoutineMaintenanceRequest());
-```
+    1. US cases_us = new US(trigger.new);
+    2. cases_us.filter('Status', 'Closed');
+    3. // List<Object> new_maintenance_objects = cases_us.collect(new CreateRoutineMaintenanceRequest());
+    4. List<Case> new_maintenance_objects = (List<Case>) cases_us.collect(List<Case>.class, new CreateRoutineMaintenanceRequest());
 
 1. You create a US Object.  It contains all the cases in a trigger (for this example).  
 2. We filter out stuff we don't care about.  We only want to deal with items which are in a "Closed" state.
